@@ -17,7 +17,7 @@
 :root{
   --paper:#0C1014; --sheet:#12181E; --grid:#171E25; --ink:#E7EBEE; --ink-2:#B8C1C8; --muted:#8B959E; --rule:#36414A;
   --line:#5E6A75; --media:#06080A; --cad:#E9EDF0;
-  --red:#FF4B5C;
+  --red:#FF6A1A;
   --sans:"Overpass","Helvetica Neue",Arial,sans-serif;
   --mono:"Overpass Mono",Consolas,monospace;
   --wide:1680px; --gut:clamp(16px,4vw,72px);
@@ -85,7 +85,7 @@ p{margin:0}
 /* Hero: portrait on a plain side, F4 grid photo as a slanted livery strip underneath */
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-10%;top:4%;width:min(62vw,980px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,75,92,.16),rgba(255,75,92,.05) 55%,transparent);z-index:-2;pointer-events:none}
+  background:radial-gradient(closest-side,rgba(255,106,26,.16),rgba(255,106,26,.05) 55%,transparent);z-index:-2;pointer-events:none}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:24px;min-height:min(80vh,820px)}
 .hero .intro{align-self:center;padding-block:clamp(48px,7vw,104px) clamp(64px,8vw,120px)}
 .degree{display:inline-flex;flex-direction:column;gap:3px;border-left:3px solid var(--red);padding:4px 0 4px 14px;margin-bottom:26px}
