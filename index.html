@@ -189,6 +189,55 @@ html[data-theme="dark"] .theme-toggle .sun{display:none}
 html[data-theme="dark"] .theme-toggle .moon{display:block}
 .top .frame{align-items:center}
 @media (max-width:760px){.theme-toggle .tlabel{display:none}.theme-toggle{padding:7px;margin-left:auto}.top .cta{margin-left:12px}}
+/* slideshow */
+.slides{position:relative;margin-top:32px;background:var(--media);border:1px solid var(--hair);aspect-ratio:16/9;max-height:74vh;width:100%;overflow:hidden;cursor:zoom-in}
+.slides .s{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center}
+.slides .s.on{opacity:1}
+.slides .s img,.slides .s video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.slides .s.cad{background:#fff}.slides .s .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.85);opacity:.55}.slides .s img,.slides .s video{position:relative}
+.slides .nav-b{all:unset;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(12,16,20,.55);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;font:400 22px/1 var(--serif);z-index:2}
+.slides:hover .nav-b,.slides:focus-within .nav-b{opacity:1}
+.slides .nav-b.p{left:12px}.slides .nav-b.n{right:12px}
+.slides .nav-b:focus-visible{opacity:1;outline:2px solid var(--red)}
+.slides .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}
+.slides .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 2px rgba(0,0,0,.6)}
+.slides .dots i.on{background:#fff;width:18px;border-radius:4px}
+.slides .bar{position:absolute;left:0;top:0;height:3px;background:var(--red);width:0;z-index:2}
+.slides.run .bar{animation:sbar var(--dur,3.5s) linear forwards}
+@keyframes sbar{to{width:100%}}
+@media (hover:none){.slides .nav-b{opacity:1}}
+/* rolling tape */
+.tape{margin-top:32px;overflow:hidden;position:relative;--th:clamp(200px,24vw,340px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tape .track{display:flex;gap:12px;width:max-content;animation:tape var(--dur,60s) linear infinite}
+.tape:hover .track,.tape:focus-within .track{animation-play-state:paused}
+.tape button{all:unset;cursor:zoom-in;height:var(--th);flex:none;background:var(--media);display:block}
+.tape button.cad{background:#fff;outline:1px solid var(--hair);outline-offset:-1px}
+.tape img,.tape video{height:100%;width:auto;display:block}
+.tape button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tape .track{animation:none}.slides .s{transition:none}}
+@media (max-width:760px){.tape{--th:46vw}.slides{aspect-ratio:4/3}}
+/* viewer */
+.vw{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:rgba(6,8,10,.72);-webkit-backdrop-filter:blur(14px) saturate(.8);backdrop-filter:blur(14px) saturate(.8);color:#F1F3F5;opacity:0;transition:opacity .25s}
+.vw.open{display:flex}.vw.show{opacity:1}
+.vw-head{display:flex;align-items:flex-start;gap:20px;padding:clamp(14px,2.4vw,28px) clamp(16px,4vw,56px) 8px}
+.vw-head .k{font:600 .76rem var(--label);text-transform:uppercase;letter-spacing:.09em;color:#FF8A5B}
+.vw-head h2{font:500 clamp(1.4rem,2.6vw,2.2rem)/1.1 var(--serif);margin-top:4px;color:#fff}
+.vw-x{all:unset;cursor:pointer;margin-left:auto;font:600 .78rem var(--label);text-transform:uppercase;letter-spacing:.1em;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.vw-x:hover,.vw-x:focus-visible{border-color:#fff;outline:none}
+.vw-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.vw-it{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s,filter .45s;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.vw-it img,.vw-it video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.vw-it.cad img{background:#fff}
+.vw-it.c{cursor:default;z-index:5}
+.vw-arrow{all:unset;position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font:400 28px/1 var(--serif);cursor:pointer}
+.vw-arrow:hover,.vw-arrow:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.vw-arrow.p{left:clamp(8px,2vw,28px)}.vw-arrow.n{right:clamp(8px,2vw,28px)}
+.vw-foot{padding:10px clamp(16px,4vw,56px) clamp(16px,2.6vw,28px);display:flex;gap:18px;align-items:baseline;justify-content:center;text-align:center}
+.vw-foot p{font:italic 1.02rem/1.45 var(--serif);max-width:80ch;color:#E3E7EA}
+.vw-foot .ct{font:600 .74rem var(--label);letter-spacing:.08em;color:#AEB7BF;white-space:nowrap}
+body.vw-lock{overflow:hidden}
+@media (max-width:760px){.vw-arrow{width:42px;height:42px;font-size:22px}.vw-foot{flex-direction:column;align-items:center;gap:4px}}
 </style>
 </head>
 <body>
@@ -260,7 +309,7 @@ html[data-theme="dark"] .theme-toggle .moon{display:block}
         <div class="ch-body"><div class="measure"><p>I brought Team Arion back to competition after several years out and built it up from a 16-member club, whose best national finish had been 45th, into a 50+ member, six-subsystem team and one of India’s established, winning Formula Student teams. As captain from 2023 and CAD lead for vehicle dynamics and structures across three cars, every result we posted was a team first and a record since the team was founded in 2013: the highest score, the best finish in each event, 11th nationally in 2025 (up from 17th) and the team’s first Innovation Award. The 2026 team I mentored built on that with the team’s first top 10.</p></div><ul><li><b>2024 spaceframe (AR24):</b> flat-base AISI 4130, TIG welded, chosen over a lowered cockpit because it was simpler to build in-house; 1,580 mm wheelbase, 1,200 mm track. Modelled as an equation-driven SolidWorks weldment tied to the OptimumK hard points.</li><li>Proved it before cutting steel: a PVC mock-up, plywood welding jigs and tube profiling tools. Frontal-impact FEA at 20.7 kN gave a minimum factor of safety of 1.50.</li><li>AR24 at SAE Supra 2024: 17th in India, 3rd in Karnataka, 7th in the static events, 4th in the cost report and the Clean Pit Award.</li><li><b>AR25 frame:</b> fixed AR24’s weaknesses. Switched from 4130 to AISI 1018 for consistent in-house TIG welds without post-weld heat treatment; dropped ground clearance from 140 mm to 50 mm to lower the centre of gravity; rebuilt the side-impact structure; and sized tubes in three wall thicknesses (2.4, 1.6 and 1.2 mm) to put steel only where the loads are. Kept the frame parametric against the suspension hard points.</li><li><b>AR25 validation:</b> torsional stiffness of 2,810–2,894 N·m/deg in SolidWorks and ANSYS (within 3%), against a 2,000 N·m/deg target; peak static stress 212 MPa, a factor of safety of 1.65 on yield; first vibration mode at 88.9 Hz, well clear of the engine and suspension inputs; minimum factor of safety 1.2 in front impact and 1.3 in side impact.</li><li><b>AR25 suspension:</b> double wishbones, front pullrod and rear pushrod, on a 1,550 mm wheelbase and 1,200 mm track; 84 mm roll centre, 19.5% anti-dive and 20% anti-squat, 6° caster and 5° kingpin inclination. Report author of the Supra SAEINDIA 2025 design report.</li><li><b>AR26 (Formula Bharat 2026), as mentor:</b> AR25 carried over, with the same suspension geometry and hard points and a new differential. To meet the 2026 regulations, the team built a new chassis on the same geometry, stronger and lighter than AR25’s.</li><li>Designed nearly every component across AR24 and AR25, as equation-driven assemblies tied to the chassis and suspension hard points.</li><li>Designed the AR25 frame jigs and fixtures, including 3D-printed PLA fixtures for hand notching and assembling the suspension hard points, then notched, assembled and welded the frame on them. Corner weighted the finished car at Athon Offroad’s chassis testing warehouse.</li><li>Ran CAE and kinematics studies in ANSYS and OptimumK to set geometry and verify uprights and mounts.</li><li>Set up safety protocols and recruitment, and ran design, procurement and build to deadline.</li><li>Mentored the 2026 team to its first top-10 finish: overall winner of the static events and of Cost and Manufacturing, 3rd in Design and 4th in the Business Plan.</li><li>Hands-on composites: fibreglass bodywork, and the team’s first carbon-fibre part, a vacuum-bagged dashboard I laid up.</li></ul></div>
         <p class="car-label">AR24 · Supra SAEINDIA 2024</p><div class="mosaic car"><figure style="--ar:0.7483" class="c4 tall"><button type="button" data-full="img/arion-present24.jpg"><img src="img/arion-present24.jpg" alt="Shantanu presenting the AR24 design to a judge beside the car" loading="lazy"></button></figure><figure style="--ar:1.5009" class="c8"><button type="button" data-full="img/arion-cleanpit.jpg"><img src="img/arion-cleanpit.jpg" alt="Team Arion on stage with the Clean Pit Award cheque at Supra SAEINDIA 2024" loading="lazy"></button></figure><figure style="--ar:1.5697" class="c4"><button type="button" data-full="img/ar24-night.jpg"><img src="img/ar24-night.jpg" alt="AR24, car 39, at night with a driver aboard" loading="lazy"></button></figure><figure style="--ar:1.5931" class="c4"><button type="button" data-full="img/ar24-jig.jpg"><img src="img/ar24-jig.jpg" alt="The AR24 frame on its plywood build jig in the workshop" loading="lazy"></button></figure><figure style="--ar:1.2779" class="c6 cad"><button type="button" data-full="img/ar24-cad.jpg"><img src="img/ar24-cad.jpg" alt="AR24 in SolidWorks with its teal nosecone and low side panels" loading="lazy"></button></figure><figure style="--ar:0.9029" class="c6 cad"><button type="button" data-full="img/cad-upright-disc.jpg"><img src="img/cad-upright-disc.jpg" alt="AR24 wheel assembly: upright with brake disc and calliper" loading="lazy"></button></figure></div><p class="group-cap">Presenting the design, the Clean Pit Award, the car at night and the frame on its build jig; AR24 and its wheel assembly in SolidWorks.</p><p class="car-label">AR25 · Supra SAEINDIA 2025</p><div class="mosaic car"><figure style="--ar:0.5621" class="c8"><button type="button" data-full="img/arion-sunset.jpg"><img src="img/arion-sunset.jpg" alt="AR25, car 06, at sunset in front of the Buddh International Circuit grandstand" loading="lazy"></button></figure><figure style="--ar:0.7502" class="c4"><button type="button" data-full="img/arion-trophies.jpg"><img src="img/arion-trophies.jpg" alt="The Innovation Award and Best Female Participant trophies on the nose of AR25" loading="lazy"></button></figure><figure style="--ar:1.1947" class="c4"><button type="button" data-full="img/arion-pits.jpg"><img src="img/arion-pits.jpg" alt="Shantanu and the team with AR25 in the pit lane after endurance" loading="lazy"></button></figure><figure style="--ar:1.9945" class="c4 cad"><button type="button" data-full="img/ar25-render.jpg"><img src="img/ar25-render.jpg" alt="Render of AR25, car 06, in full livery" loading="lazy"></button></figure><figure style="--ar:1.4789" class="c4 cad"><button type="button" data-full="img/ar26-assembly.jpg"><img src="img/ar26-assembly.jpg" alt="AR25 chassis, suspension, powertrain and cockpit without bodywork" loading="lazy"></button></figure><figure style="--ar:1.6020" class="c4 cad"><button type="button" data-full="img/ar25-frame.jpg"><img src="img/ar25-frame.jpg" alt="AR25 spaceframe weldment in SolidWorks" loading="lazy"></button></figure><figure style="--ar:1.8029" class="c6 cad"><button type="button" data-full="img/ar25-front-impact.jpg"><img src="img/ar25-front-impact.jpg" alt="AR25 frame front-impact factor of safety plot in SolidWorks, minimum 1.2" loading="lazy"></button></figure><figure style="--ar:1.4032" class="c6 cad"><button type="button" data-full="img/ar25-wheel.jpg"><img src="img/ar25-wheel.jpg" alt="AR25 upright, hub, disc and calliper inside the wheel" loading="lazy"></button></figure></div><p class="group-cap">At Buddh with the Innovation Award and Best Female Participant trophies and in the pit lane after endurance; the car in livery and without bodywork; the frame in CAD and its front-impact factor of safety (minimum 1.2); and the wheel assembly.</p><p class="car-label">AR25 · Build and testing</p><div class="mosaic car"><figure style="--ar:0.5625" class="c4 tall"><button type="button" data-full="img/ar25-notching.jpg"><img src="img/ar25-notching.jpg" alt="Shantanu in a red hoodie fitting notched tubes into the AR25 frame jig" loading="lazy"></button></figure><figure style="--ar:1.7778" class="c8"><button type="button" data-full="img/ar25-jig.jpg"><img src="img/ar25-jig.jpg" alt="The AR25 frame taking shape on its jig and fixtures in the workshop" loading="lazy"></button></figure><figure style="--ar:1.7778" class="c4"><button type="button" data-full="img/ar25-node-fixture.jpg"><img src="img/ar25-node-fixture.jpg" alt="3D-printed PLA fixture holding five notched tubes at a suspension hard point" loading="lazy"></button></figure><figure style="--ar:0.5625" class="c4"><button type="button" data-full="img/ar25-welding.jpg"><img src="img/ar25-welding.jpg" alt="Shantanu in welding mask and gloves beside the AR25 frame jig" loading="lazy"></button></figure><figure style="--ar:1.7778" class="c8"><button type="button" data-full="img/ar25-painted.jpg"><img src="img/ar25-painted.jpg" alt="The finished AR25 spaceframe painted teal, on the grass" loading="lazy"></button></figure><figure style="--ar:0.5625" class="c4"><button type="button" data-full="img/ar25-cornerweight.jpg"><img src="img/ar25-cornerweight.jpg" alt="AR25 being corner weighted in Athon Offroad’s chassis testing warehouse" loading="lazy"></button></figure></div><p class="group-cap">Notching, assembling and welding the AR25 frame on jigs and fixtures I designed, including 3D-printed fixtures that locate the suspension hard points for hand notching; the finished frame painted teal; and corner weighting at Athon Offroad’s chassis testing warehouse.</p><p class="car-label">AR27 · aero concept</p><div class="mosaic car"><figure style="--ar:1.9131" class="c6 cad"><button type="button" data-full="img/ar27-front.jpg"><img src="img/ar27-front.jpg" alt="AR27 concept in SolidWorks with front and rear wings and undertray" loading="lazy"></button></figure><figure style="--ar:2.0407" class="c6 cad"><button type="button" data-full="img/ar27-rear.jpg"><img src="img/ar27-rear.jpg" alt="AR27 concept from the rear three-quarter" loading="lazy"></button></figure><figure style="--ar:1.8729" class="c12 cad"><button type="button" data-full="img/ar26-front-susp.jpg"><img src="img/ar26-front-susp.jpg" alt="AR27 concept front end in side view with suspension, steering and brakes" loading="lazy"></button></figure></div><p class="group-cap">The AR27 aero concept: front and rear three-quarters, and the front end in side view.</p>
       </article>
-      <article class="role">
+      <article class="role" data-gallery="slides">
         <div class="role-head"><p class="vdim num" aria-label="Aug 2025 to Sep 2025"><span>Aug 2025</span><i aria-hidden="true"></i><span>Sep 2025</span></p><div><h3>Engineering Trainee</h3><p class="co">RGB Racing, Madrid</p><p class="desc">Porsche GT3 team in Porsche Supercup and Sprint Challenge Ibérica, via United Motorsports Academy</p></div></div>
         <div class="ch-body"><div class="measure"><p>Selected in the top 30 internationally for United Motorsports Academy&#39;s engineering bootcamp with RGB Racing, training on Porsche GT car systems and setup.</p></div><ul><li>Trained under ex-Porsche LMP1 race engineer Roberto Gómez Bueno on GT car systems and setup.</li><li>Analysed VBOX lap data at Barcelona and Navarra to isolate braking, gear and line losses between drivers.</li><li>Studied vehicle dynamics under F1 engineer José Santos and aerodynamics under Sauber&#39;s Alberto Maggioni.</li></ul></div>
         <div class="mosaic"><figure style="--ar:1.7769" class="c6"><button type="button" data-full="img/rgb-gearbox.jpg"><img src="img/rgb-gearbox.jpg" alt="Bootcamp trainees around a Porsche GT3 Cup sequential gearbox stripped on the bench" loading="lazy"></button></figure><figure style="--ar:0.5625" class="c3"><button type="button" data-full="img/rgb-gearbox-close.jpg"><img style="object-position:50% 60%" src="img/rgb-gearbox-close.jpg" alt="Trainees inspecting the gear cluster of a stripped Porsche GT3 Cup gearbox" loading="lazy"></button></figure><figure style="--ar:0.5625" class="c3"><button type="button" data-full="img/rgb-brake.jpg"><img src="img/rgb-brake.jpg" alt="Brake disc and hub on a Porsche GT3 with the wheel off" loading="lazy"></button></figure></div><p class="group-cap">Porsche GT3 Cup gearbox teardown and a GT3 Cup corner with the wheel off, RGB Racing workshop, Tres Cantos, August 2025.</p><div class="mosaic"><figure style="--ar:0.7500" class="c3"><button type="button" data-full="img/rgb-staff-1.jpg"><img style="object-position:50% 30%" src="img/rgb-staff-1.jpg" alt="Shantanu with a member of the RGB Racing and bootcamp staff in the team office" loading="lazy"></button></figure><figure style="--ar:0.7500" class="c3"><button type="button" data-full="img/rgb-staff-2.jpg"><img style="object-position:50% 30%" src="img/rgb-staff-2.jpg" alt="Shantanu with a member of the RGB Racing staff in the team office" loading="lazy"></button></figure></div><p class="group-cap">With Roberto Gómez and Alberto Sánchez of RGB Racing and the bootcamp.</p>
@@ -275,7 +324,7 @@ html[data-theme="dark"] .theme-toggle .moon{display:block}
         <div class="ch-body"><div class="measure"><p>Supported engineering operations for the Sepang 1000 km, contributing to a 4th-place class finish with a Suzuki Swift Sport.</p></div><ul><li>Set up race suspension from historical data, practice results and driver feedback.</li><li>Documented pit-stop strategy, tyre pressures and usage, and pre- and post-session inspections.</li><li>Diagnosed and repaired faults across stints to keep the car running to the finish.</li></ul></div>
         <div class="mosaic"><figure style="--ar:0.5625" class="c4"><button type="button" data-full="img/dv-pitcar.jpg"><img style="object-position:50% 60%" src="img/dv-pitcar.jpg" alt="A touring car in the Sepang pit lane during the 1000 km" loading="lazy"></button></figure><figure style="--ar:0.5625" class="c4"><button type="button" data-full="img/dv-pitlane.jpg"><img style="object-position:50% 65%" src="img/dv-pitlane.jpg" alt="Cars queued in the Sepang pit lane under the grandstand roof" loading="lazy"></button></figure><figure style="--ar:1.5009" class="c4"><button type="button" data-full="img/sepang-crew.jpg"><img src="img/sepang-crew.jpg" alt="DV Motorsport crew on the grid at Sepang" loading="lazy"></button></figure></div><p class="group-cap">Sepang 1000 km 2024: the pit lane during the race, and the DV Motorsport crew on the grid.</p>
       </article>
-      <article class="role">
+      <article class="role" data-gallery="tape">
         <div class="role-head"><p class="vdim num" aria-label="Aug 2024 to Nov 2024"><span>Aug 2024</span><i aria-hidden="true"></i><span>Nov 2024</span></p><div><h3>Work-placement Engineer</h3><p class="co">Racing Promotions, Chennai</p><p class="desc">Promoter of the FIA-certified F4 Indian Championship and the Indian Racing League</p></div></div>
         <div class="ch-body"><div class="measure"><p>Work placement through United Motorsports Academy across a five-weekend season, after completing the LIME 2.0 motorsport engineering course.</p></div><ul><li>Prepared Mygale M21-F4 and Wolf GB08 Thunder cars that recorded 5 podiums and 1 win.</li><li>Suspension and aero setup, fault diagnosis and repairs between sessions alongside MP Motorsport engineers.</li><li>Analysed car and driver behaviour in MoTeC i2 and WinTAX to support setup changes.</li></ul></div>
         <div class="mosaic"><figure style="--ar:0.4622" class="c4"><button type="button" data-full="img/f4-corner.jpg"><img src="img/f4-corner.jpg" alt="Shantanu working on a Mygale F4 brake and upright assembly" loading="lazy"></button></figure><figure style="--ar:1.7769" class="c4"><button type="button" data-full="img/irf-crane.jpg"><img style="object-position:50% 60%" src="img/irf-crane.jpg" alt="Crew craning a Mygale F4 chassis in the paddock" loading="lazy"></button></figure><figure style="--ar:0.5629" class="c4"><button type="button" data-full="img/sdd-win.jpg"><img style="object-position:50% 25%" src="img/sdd-win.jpg" alt="Shantanu with driver Álvaro Parente celebrating a Speed Demons Delhi podium" loading="lazy"></button></figure><figure style="--ar:1.3754" class="c6"><button type="button" data-full="img/f4-garage.jpg"><img src="img/f4-garage.jpg" alt="Shantanu in the F4 garage with the crew, the car and the driver" loading="lazy"></button></figure><figure style="--ar:0.9679" class="c6"><button type="button" data-full="img/lime-award.jpg"><img style="object-position:50% 20%" src="img/lime-award.jpg" alt="Shantanu receiving his LIME 2.0 certificate, selected for the 2024 Indian F4 work placement" loading="lazy"></button></figure></div><p class="group-cap">Brake and upright work on a Mygale F4, craning a Mygale F4 in the paddock, and a podium with Álvaro Parente of Speed Demons Delhi after a messy start procedure and quick repairs to the car, Indian Racing Festival 2024. Below, in the F4 garage, and receiving the LIME 2.0 certificate that led to the placement.</p>
@@ -385,22 +434,10 @@ html[data-theme="dark"] .theme-toggle .moon{display:block}
 </section>
 <footer><div class="frame"><span>Shantanu Madavan, Cranfield, UK</span><span>© 2026 Shantanu Madavan. Event photos by their photographers</span></div></footer>
 
-<dialog id="lb" aria-label="Enlarged image"><button type="button" id="lbclose">Close</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
 
 <script>
 (function(){
-  var lb=document.getElementById('lb'),img=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
-  document.querySelectorAll('button[data-full]').forEach(function(b){
-    var i=b.querySelector('img')||{alt:''};
-    b.setAttribute('aria-label','Enlarge: '+(i.alt||'image'));
-    b.addEventListener('click',function(){
-      img.src=b.dataset.full; img.alt=i.alt;
-      var fc=b.parentElement.querySelector('figcaption'); var g=b.closest('.mosaic')||b.closest('.case-figs'); var gc=g&&g.nextElementSibling&&g.nextElementSibling.classList.contains('group-cap')?g.nextElementSibling:null; cap.textContent=fc?fc.textContent:(gc?gc.textContent:'');
-      if(lb.showModal) lb.showModal();
-    });
-  });
-  document.getElementById('lbclose').addEventListener('click',function(){lb.close()});
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
       function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
@@ -414,5 +451,110 @@ html[data-theme="dark"] .theme-toggle .moon{display:block}
 <script>(function(){var b=document.querySelector('.theme-toggle');if(!b)return;var r=document.documentElement,l=b.querySelector('.tlabel'),m=document.querySelector('meta[name="theme-color"]');
 function sync(){var d=r.getAttribute('data-theme')==='dark';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');if(m)m.content=d?'#0C1014':'#FBFAF7'}
 sync();b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}sync()})})()</script>
+<script>(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scopeOf(el){return el.closest('article.role')||el.closest('section.chapter')||document.body}
+function titleOf(sc){
+  var h=sc.querySelector('h3')||sc.querySelector('h2'),co=sc.querySelector('.co'),k=sc.querySelector('.kicker');
+  if(sc.matches('article.role'))return{t:h?h.textContent:'',k:co?co.textContent:''};
+  return{t:h?h.textContent:'',k:k?k.textContent:''};
+}
+function itemsOf(sc){
+  var out=[];sc.querySelectorAll('.mosaic figure').forEach(function(f){
+    var im=f.querySelector('img'),v=f.querySelector('video'),g=f.closest('.mosaic'),gc=g&&g.nextElementSibling&&g.nextElementSibling.classList.contains('group-cap')?g.nextElementSibling.textContent:'';
+    var ar=parseFloat(f.style.getPropertyValue('--ar'))||1.5;
+    if(im)out.push({fig:f,src:(f.querySelector('button')||{}).dataset?f.querySelector('button').dataset.full||im.src:im.src,alt:im.alt,cad:f.classList.contains('cad'),ar:ar,gc:gc});
+    else if(v)out.push({fig:f,video:v.getAttribute('src'),poster:v.getAttribute('poster'),alt:v.getAttribute('aria-label')||'',cad:false,ar:ar,gc:gc});
+  });return out;
+}
+/* viewer */
+var vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','dialog');vw.setAttribute('aria-modal','true');vw.setAttribute('aria-label','Image viewer');
+vw.innerHTML='<div class="vw-head"><div><p class="k"></p><h2></h2></div><button type="button" class="vw-x">Close ✕</button></div><div class="vw-stage"><button type="button" class="vw-arrow p" aria-label="Previous image">‹</button><button type="button" class="vw-arrow n" aria-label="Next image">›</button></div><div class="vw-foot"><p></p><span class="ct"></span></div>';
+document.body.appendChild(vw);
+var stage=vw.querySelector('.vw-stage'),hk=vw.querySelector('.k'),ht=vw.querySelector('h2'),fp=vw.querySelector('.vw-foot p'),ct=vw.querySelector('.ct');
+var items=[],els=[],cur=0,lastFocus=null;
+function size(it,sc){var W=stage.clientWidth,H=stage.clientHeight,mw=W*(W<760?.84:.62),mh=H*.9,w=mw,h=w/it.ar;if(h>mh){h=mh;w=h*it.ar}return[w*sc,h*sc]}
+function sc_(ad){return ad===0?1:Math.max(.4,.6-.07*(ad-1))}
+function layout(){
+  var W=stage.clientWidth,g1=W*.035,g2=W*.015,X={};X[cur]=0;
+  [1,-1].forEach(function(dir){var x=size(items[cur],1)[0]/2+g1;for(var k=1;k<items.length;k++){var j=cur+dir*k;if(j<0||j>=items.length)break;var w=size(items[j],1)[0]*sc_(k);X[j]=dir*(x+w/2);x+=w+g2}});
+  els.forEach(function(e,i){
+    var ad=Math.abs(i-cur),wh=size(items[i],1);
+    e.style.setProperty('--w',wh[0]+'px');e.style.setProperty('--h',wh[1]+'px');
+    e.style.transform='translateX('+X[i]+'px) scale('+sc_(ad)+')';
+    e.style.opacity=ad>4?0:(ad===0?1:Math.max(.25,.6-.1*(ad-1)));
+    e.style.filter=ad===0?'none':'brightness(.8)';
+    e.style.zIndex=10-ad;e.classList.toggle('c',ad===0);
+    e.style.pointerEvents=ad>4?'none':'auto';
+    var v=e.querySelector('video');if(v){if(ad===0){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}}
+  });
+  var it=items[cur];fp.textContent=it.alt+(it.alt&&!/[.!?]$/.test(it.alt)?'.':'');ct.textContent=(cur+1)+' / '+items.length;
+}
+function go(i){cur=(i+items.length)%items.length;layout()}
+function open(sc,start){
+  items=itemsOf(sc);if(!items.length)return;var t=titleOf(sc);hk.textContent=t.k;ht.textContent=t.t;
+  els.forEach(function(e){e.remove()});els=items.map(function(it,i){
+    var d=document.createElement('div');d.className='vw-it'+(it.cad?' cad':'');
+    d.innerHTML=it.video?'<video muted loop playsinline preload="metadata"></video>':'<img alt="">';
+    var m=d.firstChild;if(it.video){m.src=it.video;m.poster=it.poster;m.setAttribute('aria-label',it.alt)}else{m.src=it.src;m.alt=it.alt}
+    d.addEventListener('click',function(){if(i!==cur)go(i)});stage.appendChild(d);return d});
+  cur=Math.max(0,start);lastFocus=document.activeElement;vw.classList.add('open');document.body.classList.add('vw-lock');
+  requestAnimationFrame(function(){layout();vw.classList.add('show');vw.querySelector('.vw-x').focus()});
+}
+function close(){vw.classList.remove('show');document.body.classList.remove('vw-lock');setTimeout(function(){vw.classList.remove('open');els.forEach(function(e){var v=e.querySelector('video');if(v)v.pause()})},250);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+vw.querySelector('.vw-x').addEventListener('click',close);
+vw.querySelector('.vw-arrow.p').addEventListener('click',function(){go(cur-1)});
+vw.querySelector('.vw-arrow.n').addEventListener('click',function(){go(cur+1)});
+stage.addEventListener('click',function(e){if(e.target===stage)close()});
+vw.querySelector('.vw-foot').addEventListener('click',function(e){if(e.target===e.currentTarget)close()});
+document.addEventListener('keydown',function(e){if(!vw.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='Tab'){var f=vw.querySelectorAll('button');if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));sx=null});
+window.addEventListener('resize',function(){if(vw.classList.contains('open'))layout()});
+function openFromFig(fig){var sc=scopeOf(fig),list=itemsOf(sc),idx=0;list.forEach(function(it,i){if(it.fig===fig)idx=i});open(sc,idx)}
+/* grid figures open viewer */
+document.querySelectorAll('.mosaic figure').forEach(function(f){var b=f.querySelector('button');var im=f.querySelector('img');
+  if(b){b.setAttribute('aria-label','Open in viewer: '+(im?im.alt:'image'));b.addEventListener('click',function(e){e.preventDefault();openFromFig(f)})}
+  else{var v=f.querySelector('.vid');if(v){v.style.cursor='zoom-in';v.addEventListener('click',function(){openFromFig(f)})}}});
+document.querySelectorAll('.mod-figs button[data-full]').forEach(function(b){b.addEventListener('click',function(){
+  var sc=b.closest('.mod'),its=[].slice.call(sc.querySelectorAll('.mod-figs img')).map(function(im){return{src:im.closest('button').dataset.full,alt:im.alt,cad:true,ar:(im.naturalWidth/im.naturalHeight)||1.33}});
+  items=its;var k=sc.querySelector('h3'),t=sc.querySelector('h4');
+  var idx=its.findIndex(function(x){return x.src===b.dataset.full});
+  var fake={querySelectorAll:function(){return[]}};
+  hk.textContent=k?k.textContent:'';ht.textContent=t?t.textContent:'';
+  els.forEach(function(e){e.remove()});els=its.map(function(it,i){var d=document.createElement('div');d.className='vw-it cad';d.innerHTML='<img alt="">';d.firstChild.src=it.src;d.firstChild.alt=it.alt;d.addEventListener('click',function(){if(i!==cur)go(i)});stage.appendChild(d);return d});
+  cur=Math.max(0,idx);lastFocus=b;vw.classList.add('open');document.body.classList.add('vw-lock');requestAnimationFrame(function(){layout();vw.classList.add('show');vw.querySelector('.vw-x').focus()})})});
+/* slideshow / tape builders */
+function media(it,eager){return it.video?'<video src="'+it.video+'" poster="'+it.poster+'" muted loop playsinline preload="metadata" aria-label="'+it.alt.replace(/"/g,'&quot;')+'"></video>':'<img src="'+it.src+'" alt="'+it.alt.replace(/"/g,'&quot;')+'"'+(eager?'':' loading="lazy"')+'>'}
+document.querySelectorAll('[data-gallery] .mosaic').forEach(function(m){
+  var mode=m.closest('[data-gallery]').getAttribute('data-gallery'),figs=[].slice.call(m.querySelectorAll('figure'));
+  var list=itemsOf(scopeOf(m)).filter(function(it){return figs.indexOf(it.fig)>=0});if(!list.length)return;
+  if(mode==='slides'){
+    var box=document.createElement('div');box.className='slides';box.tabIndex=0;box.setAttribute('role','region');box.setAttribute('aria-roledescription','carousel');box.setAttribute('aria-label','Photos, press Enter to open');
+    box.innerHTML='<div class="bar"></div>'+list.map(function(it,i){return '<div class="s'+(it.cad?' cad':'')+(i===0?' on':'')+'">'+(it.cad?'':'<div class="bg" style="background-image:url(\''+(it.video?it.poster:it.src)+'\')"></div>')+media(it,i===0)+'</div>'}).join('')+'<button type="button" class="nav-b p" aria-label="Previous photo">‹</button><button type="button" class="nav-b n" aria-label="Next photo">›</button><div class="dots">'+list.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join('')+'</div>';
+    m.style.display='none';m.parentNode.insertBefore(box,m);
+    var ss=box.querySelectorAll('.s'),dd=box.querySelectorAll('.dots i'),bar=box.querySelector('.bar'),k=0,timer=null,paused=false,vis=false;
+    function dur(){var it=list[k];return it.video?5000:(it.cad?4500:3500)}
+    function show(n){ss[k].classList.remove('on');dd[k].classList.remove('on');var v0=ss[k].querySelector('video');if(v0)v0.pause();k=(n+ss.length)%ss.length;ss[k].classList.add('on');dd[k].classList.add('on');var im=ss[k].querySelector('img');if(im)im.loading='eager';var v=ss[k].querySelector('video');if(v)v.play().catch(function(){});restart()}
+    function restart(){clearTimeout(timer);box.classList.remove('run');void bar.offsetWidth;if(RM||paused||!vis)return;box.style.setProperty('--dur',dur()+'ms');box.classList.add('run');timer=setTimeout(function(){show(k+1)},dur())}
+    box.querySelector('.p').addEventListener('click',function(e){e.stopPropagation();show(k-1)});
+    box.querySelector('.n').addEventListener('click',function(e){e.stopPropagation();show(k+1)});
+    box.addEventListener('click',function(){openFromFig(list[k].fig)});
+    box.addEventListener('keydown',function(e){if(e.target!==box)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openFromFig(list[k].fig)}else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1)});
+    box.addEventListener('mouseenter',function(){paused=true;restart()});box.addEventListener('mouseleave',function(){paused=false;restart()});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;restart()},{threshold:.4}).observe(box);else{vis=true;restart()}
+    var tx=null;box.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){e.preventDefault();show(k+(dx<0?1:-1))}tx=null});
+  } else if(mode==='tape'){
+    var tp=document.createElement('div');tp.className='tape';
+    var one=list.map(function(it,i){return '<button type="button" data-i="'+i+'" class="'+(it.cad?'cad':'')+'" aria-label="Open in viewer: '+it.alt.replace(/"/g,'&quot;')+'">'+media(it,true)+'</button>'}).join('');
+    tp.innerHTML='<div class="track">'+one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')+'</div>';
+    m.style.display='none';m.parentNode.insertBefore(tp,m);
+    var tot=list.reduce(function(a,it){return a+it.ar},0);tp.style.setProperty('--dur',Math.max(30,tot*7)+'s');
+    tp.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){openFromFig(list[+b.dataset.i].fig)})});
+    tp.querySelectorAll('video').forEach(function(v){v.autoplay=true;v.play&&v.play().catch(function(){})});
+  }
+});
+})();
+</script>
 </body>
 </html>
